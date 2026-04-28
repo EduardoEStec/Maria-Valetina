@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria Valentina — Moda Feminina</title>
+<meta name="description" content="Maria Valentina — Moda feminina com estilo e elegância. Peças exclusivas com entrega para todo o Brasil.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAFA;
+  --bg2: #F4F0F9;
+  --white: #FFFFFF;
+  --purple: #7C3AED;
+  --purple2: #9D62F5;
+  --purple-light: #EDE9FE;
+  --purple-soft: #F5F0FF;
+  --purple-dark: #5B21B6;
+  --border: #E9E3F5;
+  --text: #1A1A2E;
+  --text-soft: #7B7B9A;
+  --gradient: linear-gradient(135deg, #7C3AED, #9D62F5);
+  --wpp: #25D366;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--purple2); border-radius: 4px; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 16px rgba(124,58,237,0.06);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 32px; height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 700;
+  text-decoration: none; letter-spacing: 0.08em;
+  background: var(--gradient);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--text-soft); font-size: 0.88rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--purple); }
+.nav-cart {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--purple-light); color: var(--purple);
+  padding: 9px 20px; border-radius: 100px;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em;
+  cursor: pointer; border: none; transition: all 0.25s;
+  font-family: 'Jost', sans-serif;
+}
+.nav-cart:hover { background: var(--purple); color: #fff; }
+.cart-count { background: var(--purple); color: #fff; width: 20px; height: 20px; border-radius: 50%; font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: background 0.25s; }
+.nav-cart:hover .cart-count { background: #fff; color: var(--purple); }
+.hamburger { display: none; background: none; border: none; cursor: pointer; }
+.hamburger svg { width: 24px; height: 24px; stroke: var(--text); }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #F5F0FF 0%, #EDE9FE 50%, #DDD6FE 100%);
+  padding: 80px 32px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -100px; right: -100px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,0.12), transparent 70%);
+  animation: heroGlow 6s ease-in-out infinite;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -80px; left: -80px;
+  width: 350px; height: 350px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(157,98,245,0.08), transparent 70%);
+  animation: heroGlow 8s ease-in-out infinite reverse;
+}
+.hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); color: var(--purple); padding: 6px 16px; border-radius: 100px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px; }
+.hero-tag::before { content:''; width:5px; height:5px; background: var(--purple2); border-radius: 50%; animation: pulse 2s infinite; }
+.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 700; line-height: 1.1; letter-spacing: 0.02em; color: var(--text); margin-bottom: 16px; }
+.hero h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero p { font-size: 1rem; color: var(--text-soft); line-height: 1.8; max-width: 420px; margin-bottom: 36px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-purple { background: var(--gradient); color: #fff; padding: 14px 32px; border-radius: 100px; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.06em; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 20px rgba(124,58,237,0.3); display: inline-flex; align-items: center; gap: 8px; }
+.btn-purple:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(124,58,237,0.45); }
+.btn-outline-purple { background: transparent; color: var(--purple); padding: 14px 32px; border-radius: 100px; border: 1.5px solid rgba(124,58,237,0.3); font-size: 0.88rem; font-weight: 600; letter-spacing: 0.06em; text-decoration: none; transition: all 0.3s; }
+.btn-outline-purple:hover { background: var(--purple-light); border-color: var(--purple); }
+
+.hero-visual { display: flex; align-items: center; justify-content: center; }
+.hero-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hero-mini-card { background: var(--white); border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(124,58,237,0.08); text-align: center; transition: transform 0.3s; }
+.hero-mini-card:hover { transform: translateY(-4px); }
+.hero-mini-card:nth-child(1) { margin-top: 24px; }
+.hero-mini-card:nth-child(3) { margin-top: -24px; }
+.hero-mini-icon { font-size: 2.5rem; margin-bottom: 8px; }
+.hero-mini-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.hero-mini-card p { font-size: 0.78rem; color: var(--text-soft); }
+.hero-mini-price { font-size: 0.9rem; font-weight: 700; color: var(--purple); margin-top: 8px; }
+
+/* SECTION */
+.section { max-width: 1200px; margin: 0 auto; padding: 80px 32px; }
+.section-head { text-align: center; margin-bottom: 52px; }
+.section-head h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; color: var(--text); }
+.section-head h2 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.section-head p { color: var(--text-soft); max-width: 440px; margin: 10px auto 0; font-size: 0.95rem; line-height: 1.8; }
+
+/* FILTROS */
+.filters { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+.filter-btn { background: var(--white); border: 1.5px solid var(--border); color: var(--text-soft); padding: 9px 22px; border-radius: 100px; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; cursor: pointer; transition: all 0.25s; font-family: 'Jost', sans-serif; }
+.filter-btn:hover, .filter-btn.active { background: var(--purple-light); border-color: var(--purple); color: var(--purple); font-weight: 600; }
+
+/* CATÁLOGO */
+.catalog-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+.product-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; transition: all 0.3s; position: relative;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(124,58,237,0.1); border-color: rgba(124,58,237,0.2); }
+
+.product-img {
+  height: 260px; background: var(--purple-soft);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem; position: relative; overflow: hidden;
+  transition: background 0.3s;
+}
+.product-card:nth-child(2) .product-img { background: #FFF0F5; }
+.product-card:nth-child(3) .product-img { background: #F0F5FF; }
+.product-card:nth-child(4) .product-img { background: #F5FFF0; }
+.product-card:nth-child(5) .product-img { background: #FFF8F0; }
+.product-card:nth-child(6) .product-img { background: #F0FFFC; }
+.product-card:nth-child(7) .product-img { background: var(--purple-soft); }
+.product-card:nth-child(8) .product-img { background: #FFF0F5; }
+
+.product-badge { position: absolute; top: 14px; left: 14px; background: var(--gradient); color: #fff; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; }
+.product-badge.off { background: linear-gradient(135deg, #F43F5E, #FB7185); }
+.product-badge.new { background: linear-gradient(135deg, #7C3AED, #9D62F5); }
+
+.product-wish { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; background: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; border: 1px solid var(--border); transition: all 0.25s; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.product-wish:hover { background: var(--purple-light); border-color: var(--purple); }
+
+.product-info { padding: 18px 18px 20px; }
+.product-cat { font-size: 0.7rem; color: var(--purple2); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 6px; line-height: 1.3; }
+.product-sizes { display: flex; gap: 5px; margin-bottom: 14px; flex-wrap: wrap; }
+.size-pill { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 600; color: var(--text-soft); cursor: pointer; transition: all 0.2s; }
+.size-pill:hover, .size-pill.sel { background: var(--purple-light); border-color: var(--purple); color: var(--purple); }
+.product-bottom { display: flex; align-items: center; justify-content: space-between; }
+.product-price { font-size: 1.1rem; font-weight: 700; color: var(--purple); font-family: 'Cormorant Garamond', serif; }
+.product-price .old { font-size: 0.8rem; color: var(--text-soft); text-decoration: line-through; display: block; font-weight: 400; font-family: 'Jost', sans-serif; }
+.btn-add { background: var(--purple-light); color: var(--purple); border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.25s; font-family: 'Jost', sans-serif; letter-spacing: 0.04em; white-space: nowrap; }
+.btn-add:hover { background: var(--purple); color: #fff; }
+.btn-add.added { background: var(--purple); color: #fff; }
+
+/* CART SIDEBAR */
+.cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+.cart-sidebar {
+  position: fixed; top: 0; right: -420px; bottom: 0; width: 420px; max-width: 100vw;
+  background: var(--white); z-index: 201; transition: right 0.35s ease;
+  display: flex; flex-direction: column; box-shadow: -8px 0 40px rgba(124,58,237,0.12);
+}
+.cart-sidebar.open { right: 0; }
+.cart-header { padding: 24px 28px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.cart-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--text); }
+.cart-close { background: var(--purple-light); color: var(--purple); border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.cart-close:hover { background: var(--purple); color: #fff; }
+.cart-items { flex: 1; overflow-y: auto; padding: 20px 28px; }
+.cart-empty { text-align: center; padding: 60px 20px; }
+.cart-empty span { font-size: 4rem; display: block; margin-bottom: 16px; }
+.cart-empty p { color: var(--text-soft); font-size: 0.95rem; }
+.cart-item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.cart-item-img { width: 72px; height: 72px; background: var(--purple-soft); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.cart-item-size { font-size: 0.78rem; color: var(--text-soft); margin-bottom: 8px; }
+.cart-item-price { font-size: 0.95rem; font-weight: 700; color: var(--purple); }
+.cart-item-remove { background: none; border: none; color: var(--text-soft); cursor: pointer; font-size: 1.1rem; padding: 4px; transition: color 0.2s; }
+.cart-item-remove:hover { color: #F43F5E; }
+.cart-footer { padding: 20px 28px; border-top: 1px solid var(--border); }
+.cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.cart-total span { font-size: 0.9rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.08em; }
+.cart-total strong { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--text); }
+.btn-wpp-cart {
+  width: 100%; background: var(--wpp); color: #fff; border: none;
+  padding: 16px; border-radius: 12px; font-family: 'Jost', sans-serif;
+  font-size: 0.92rem; font-weight: 700; letter-spacing: 0.06em; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: all 0.3s; box-shadow: 0 4px 20px rgba(37,211,102,0.25);
+}
+.btn-wpp-cart:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(37,211,102,0.4); }
+
+/* BANNER */
+.banner-section { background: var(--gradient); padding: 56px 32px; text-align: center; position: relative; overflow: hidden; }
+.banner-section::before { content: ''; position: absolute; top: -50%; left: -20%; width: 300px; height: 300px; background: rgba(255,255,255,0.06); border-radius: 50%; }
+.banner-section::after { content: ''; position: absolute; bottom: -50%; right: -10%; width: 250px; height: 250px; background: rgba(255,255,255,0.04); border-radius: 50%; }
+.banner-inner { max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+.banner-section h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 700; color: #fff; margin-bottom: 12px; }
+.banner-section p { color: rgba(255,255,255,0.8); font-size: 1rem; margin-bottom: 28px; }
+.btn-white { background: #fff; color: var(--purple); padding: 14px 32px; border-radius: 100px; font-size: 0.88rem; font-weight: 700; text-decoration: none; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0,0,0,0.15); }
+
+/* INFO STRIPS */
+.info-strip { background: var(--bg2); padding: 36px 32px; }
+.info-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+.info-item { display: flex; align-items: center; gap: 14px; }
+.info-icon { width: 48px; height: 48px; background: var(--purple-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+.info-item h4 { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.info-item p { font-size: 0.78rem; color: var(--text-soft); }
+
+/* FOOTER */
+footer { background: var(--text); padding: 56px 32px 24px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--purple2); letter-spacing: 0.08em; margin-bottom: 12px; display: block; text-decoration: none; }
+.footer-brand p { font-size: 0.87rem; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 240px; }
+.footer-col h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--purple2); margin-bottom: 18px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul a { text-decoration: none; font-size: 0.87rem; color: rgba(255,255,255,0.4); transition: color 0.2s; }
+.footer-col ul a:hover { color: var(--purple2); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
+.footer-made a { color: var(--purple2); text-decoration: none; font-size: 0.8rem; }
+
+/* WPP FLOAT */
+.wpp-float { position: fixed; bottom: 28px; right: 28px; z-index: 150; width: 56px; height: 56px; border-radius: 50%; background: var(--wpp); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none; animation: wppPulse 2.5s ease-in-out infinite; transition: transform 0.25s; }
+.wpp-float:hover { transform: scale(1.1); }
+.wpp-float svg { width: 28px; height: 28px; fill: #fff; }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ANIMATIONS */
+@keyframes heroGlow { 0%,100% { transform: scale(1); opacity:1; } 50% { transform: scale(1.1); opacity:0.6; } }
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(0.75); } }
+@keyframes wppPulse { 0%,100% { box-shadow:0 4px 20px rgba(37,211,102,0.4); } 50% { box-shadow:0 4px 36px rgba(37,211,102,0.7); } }
+
+/* MOBILE NAV */
+.mobile-nav { display: none; position: fixed; top: 68px; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); z-index: 99; padding: 32px 24px; }
+.mobile-nav.open { display: block; }
+.mobile-nav a { display: block; font-size: 1.4rem; font-weight: 500; text-decoration: none; color: var(--text); padding: 12px 0; border-bottom: 1px solid var(--border); font-family: 'Cormorant Garamond', serif; }
+.mobile-nav a:hover { color: var(--purple); }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) { .catalog-grid { grid-template-columns: repeat(3,1fr); } }
+@media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } .hero-visual { display: none; } .info-inner { grid-template-columns: repeat(2,1fr); } .footer-top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 768px) { .nav-links, .nav-cart { display: none; } .hamburger { display: block; } .catalog-grid { grid-template-columns: repeat(2,1fr); } .footer-top { grid-template-columns: 1fr; } .nav-inner { padding: 0 20px; } .section { padding: 60px 20px; } .info-strip { padding: 28px 20px; } .banner-section { padding: 48px 20px; } }
+@media (max-width: 480px) { .catalog-grid { grid-template-columns: 1fr; } .info-inner { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- WPP FLOAT -->
+<a href="https://wa.me/5511999990000" target="_blank" class="wpp-float">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛍️ Meu Carrinho</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span>🛍️</span>
+      <p>Seu carrinho está vazio.<br>Adicione produtos para continuar.</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">R$ 0,00</strong>
+    </div>
+    <button class="btn-wpp-cart" onclick="sendToWhatsApp()">
+      💬 Pedir pelo WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">✦ Maria Valentina</a>
+    <ul class="nav-links">
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#novidades">Novidades</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button class="nav-cart" onclick="toggleCart()">
+      🛍️ Carrinho <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" onclick="toggleMobile()">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#catalogo" onclick="closeMobile()">Catálogo</a>
+  <a href="#novidades" onclick="closeMobile()">Novidades</a>
+  <a href="#contato" onclick="closeMobile()">Contato</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">Nova Coleção 2026</div>
+      <h1>Moda que <span>expressa</span> quem você é</h1>
+      <p>Peças exclusivas com tecidos premium, design sofisticado e muito estilo. Escolha, adicione ao carrinho e receba via WhatsApp em instantes.</p>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn-purple">✦ Ver Catálogo</a>
+        <a href="https://wa.me/5511999990000" target="_blank" class="btn-outline-purple">💬 Fale Conosco</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-cards">
+        <div class="hero-mini-card"><div class="hero-mini-icon">👗</div><h4>Vestidos</h4><p>Nova coleção</p><div class="hero-mini-price">R$ 189</div></div>
+        <div class="hero-mini-card"><div class="hero-mini-icon">👚</div><h4>Blusas</h4><p>Tendência</p><div class="hero-mini-price">R$ 89</div></div>
+        <div class="hero-mini-card"><div class="hero-mini-icon">👖</div><h4>Calças</h4><p>Premium</p><div class="hero-mini-price">R$ 149</div></div>
+        <div class="hero-mini-card"><div class="hero-mini-icon">🧥</div><h4>Jaquetas</h4><p>Inverno</p><div class="hero-mini-price">R$ 259</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-inner">
+    <div class="info-item"><div class="info-icon">🚚</div><div><h4>Entrega Rápida</h4><p>Para todo o Brasil</p></div></div>
+    <div class="info-item"><div class="info-icon">🔄</div><div><h4>Troca Grátis</h4><p>Em até 30 dias</p></div></div>
+    <div class="info-item"><div class="info-icon">💳</div><div><h4>Parcele em 12x</h4><p>Sem juros no cartão</p></div></div>
+    <div class="info-item"><div class="info-icon">💬</div><div><h4>Atendimento</h4><p>Via WhatsApp</p></div></div>
+  </div>
+</div>
+
+<!-- CATÁLOGO -->
+<section id="catalogo">
+  <div class="section">
+    <div class="section-head reveal">
+      <h2>Nosso <span>Catálogo</span></h2>
+      <p>Escolha suas peças favoritas, adicione ao carrinho e finalize pelo WhatsApp com facilidade.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filterProducts('vestidos', this)">Vestidos</button>
+      <button class="filter-btn" onclick="filterProducts('blusas', this)">Blusas</button>
+      <button class="filter-btn" onclick="filterProducts('calcas', this)">Calças</button>
+      <button class="filter-btn" onclick="filterProducts('jaquetas', this)">Jaquetas</button>
+      <button class="filter-btn" onclick="filterProducts('acessorios', this)">Acessórios</button>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid">
+
+      <div class="product-card reveal" data-cat="vestidos">
+        <div class="product-img">
+          <span class="product-badge new">Novo</span>
+          <span class="product-wish">🤍</span>
+          👗
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Vestidos</p>
+          <p class="product-name">Vestido Midi Lavanda</p>
+          <div class="product-sizes">
+            <div class="size-pill" onclick="selSize(this)">PP</div>
+            <div class="size-pill sel" onclick="selSize(this)">P</div>
+            <div class="size-pill" onclick="selSize(this)">M</div>
+            <div class="size-pill" onclick="selSize(this)">G</div>
+          </div>
+          <div class="product-bottom">
+            <div class="product-price">R$ 189,90</div>
+            <button class="btn-add" onclick="addToCart(this, 'Vestido Midi Lavanda', 189.90, '👗')">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal" data-cat="blusas">
+        <div class="product-img">
+          <span class="product-badge off">-20%</span>
+          <span class="product-wish">🤍</span>
+          👚
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Blusas</p>
+          <p class="product-name">Blusa Cropped Lilás</p>
+          <div class="product-sizes">
+            <div class="size-pill sel" onclick="selSize(this)">P</div>
+            <div class="size-pill" onclick="selSize(this)">M</div>
+            <div class="size-pill" onclick="selSize(this)">G</div>
+          </div>
+          <div class="product-bottom">
+            <div class="product-price"><span class="old">R$ 99,90</span>R$ 79,90</div>
+            <button class="btn-add" onclick="addToCart(this, 'Blusa Cropped Lilás', 79.90, '👚')">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal" data-cat="calcas">
+        <div class="product-img">
+          <span class="product-wish">🤍</span>
+          👖
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Calças</p>
+          <p class="product-name">Calça Wide Leg Premium</p>
+          <div class="product-sizes">
+            <div class="size-pill" onclick="selSize(this)">36</div>
+            <div class="size-pill sel" onclick="selSize(this)">38</div>
+            <div class="size-pill" onclick="selSize(this)">40</div>
+            <div class="size-pill" onclick="selSize(this)">42</div>
+          </div>
+          <div class="product-bottom">
+            <div class="product-price">R$ 149,90</div>
+            <button class="btn-add" onclick="addToCart(this, 'Calça Wide Leg Premium', 149.90, '👖')">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal" data-cat="jaquetas">
+        <div class="product-img">
+          <span class="product-badge new">Novo</span>
+          <span class="product-wish">🤍</span>
+          🧥
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Jaquetas</p>
+          <p class="product-name">Jaqueta Over Roxo</p>
+          <div class="product-sizes">
+            <div class="size-pill sel" onclick="selSize(this)">P</div>
+            <div class="size-pill" onclick="selSize(this)">M</div>
+            <div class="size-pill" onclick="selSize(this)">G</div>
+            <div class="size-pill" onclick="selSize(this)">GG</div>
+          </div>
+          <div class="product-bottom">
+            <div class="product-price">R$ 259,90</div>
+            <button class="btn-add" onclick="addToCart(this, 'Jaqueta Over Roxo', 259.90, '🧥')">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal" data-cat="vestidos">
+        <div class="product-img">
+          <span class="product-badge off">-30%</span>
+          <span class="product-wish">🤍</span>
+          👘
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Vestidos</p>
+          <p class="product-name">Vestido Floral Lilás</p>
+          <div class="product-sizes">
+            <div class="size-pill" onclick="selSize(this)">PP</div>
+            <div class="size-pill" onclick="selSize(this)">P</div>
+            <div class="size-pill sel" onclick="selSize(this)">M</div>
+          </div>
+          <div class="product-bottom">
+            <div class="product-price"><span class="old">R$ 219,90</span>R$ 154,90</div>
+            <button class="btn-add" onclick="addToCart(this, 'Vestido Floral Lilás', 154.90, '👘')">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal" data-cat="acessorios">
+        <div class="product-img">
+          <span class="product-wish">🤍</span>
+          👜
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Acessórios</p>
+          <p class="product-name">Bolsa Tiracolo Lilás</p>
+          <div class="product-sizes">
+            <div class="size-pill sel" onclick="selSize(this)">único</div>
+          </div>
+          <div class="product-bottom">
+            <div class="product-price">R$ 129,90</div>
+            <button class="btn-add" onclick="addToCart(this, 'Bolsa Tiracolo Lilás', 129.90, '👜')">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal" data-cat="blusas">
+        <div class="product-img">
+          <span class="product-badge new">Novo</span>
+          <span class="product-wish">🤍</span>
+          🎀
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Blusas</p>
+          <p class="product-name">Blusa Laço Romântico</p>
+          <div class="product-sizes">
+            <div class="size-pill" onclick="selSize(this)">P</div>
+            <div class="size-pill sel" onclick="selSize(this)">M</div>
+            <div class="size-pill" onclick="selSize(this)">G</div>
+          </div>
+          <div class="product-bottom">
+            <div class="product-price">R$ 94,90</div>
+            <button class="btn-add" onclick="addToCart(this, 'Blusa Laço Romântico', 94.90, '🎀')">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal" data-cat="calcas">
+        <div class="product-img">
+          <span class="product-wish">🤍</span>
+          🩱
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Calças</p>
+          <p class="product-name">Conjunto Lavanda</p>
+          <div class="product-sizes">
+            <div class="size-pill" onclick="selSize(this)">P</div>
+            <div class="size-pill sel" onclick="selSize(this)">M</div>
+            <div class="size-pill" onclick="selSize(this)">G</div>
+            <div class="size-pill" onclick="selSize(this)">GG</div>
+          </div>
+          <div class="product-bottom">
+            <div class="product-price">R$ 179,90</div>
+            <button class="btn-add" onclick="addToCart(this, 'Conjunto Lavanda', 179.90, '🩱')">+ Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<div class="banner-section">
+  <div class="banner-inner">
+    <h2>Frete Grátis para todo o Brasil</h2>
+    <p>Nas compras acima de R$ 299,00. Aproveite nossa coleção e ganhe frete grátis!</p>
+    <a href="#catalogo" class="btn-white">✦ Aproveitar Agora</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contato">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">✦ Maria Valentina</a>
+        <p>Moda feminina com estilo, qualidade e exclusividade. Atendemos pelo WhatsApp e entregamos para todo o Brasil.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Categorias</h4>
+        <ul>
+          <li><a href="#">Vestidos</a></li>
+          <li><a href="#">Blusas</a></li>
+          <li><a href="#">Calças</a></li>
+          <li><a href="#">Jaquetas</a></li>
+          <li><a href="#">Acessórios</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5511999990000" target="_blank">💬 WhatsApp</a></li>
+          <li><a href="#">📷 Instagram</a></li>
+          <li><a href="#">✉️ E-mail</a></li>
+          <li><a href="#">📍 São Paulo, SP</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Maria Valentina — Todos os direitos reservados</p>
+      <p class="footer-made">Desenvolvido por <a href="#">ES Tecnologia</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile nav
+function toggleMobile() { document.getElementById('mobileNav').classList.toggle('open'); }
+function closeMobile() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// Cart
+let cart = [];
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+function closeCart() {
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+}
+
+function addToCart(btn, name, price, icon) {
+  const existing = cart.find(i => i.name === name);
+  if (existing) { existing.qty++; }
+  else { cart.push({ name, price, icon, qty: 1 }); }
+  btn.textContent = '✓ Adicionado';
+  btn.classList.add('added');
+  setTimeout(() => { btn.textContent = '+ Adicionar'; btn.classList.remove('added'); }, 2000);
+  updateCart();
+  toggleCart();
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<div class="cart-empty"><span>🛍️</span><p>Seu carrinho está vazio.<br>Adicione produtos para continuar.</p></div>';
+    footerEl.style.display = 'none';
+    return;
+  }
+
+  footerEl.style.display = 'block';
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartTotal').textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+
+  itemsEl.innerHTML = cart.map((item, i) => `
+    <div class="cart-item">
+      <div class="cart-item-img">${item.icon}</div>
+      <div class="cart-item-info">
+        <p class="cart-item-name">${item.name}</p>
+        <p class="cart-item-size">Qtd: ${item.qty}</p>
+        <p class="cart-item-price">R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</p>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${i})">🗑️</button>
+    </div>
+  `).join('');
+}
+
+function sendToWhatsApp() {
+  if (cart.length === 0) return;
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  let msg = '🛍️ *Olá! Quero fazer um pedido na Maria Valentina:*\n\n';
+  cart.forEach(item => { msg += `${item.icon} *${item.name}*\n   Qtd: ${item.qty} × R$ ${item.price.toFixed(2).replace('.', ',')}\n\n`; });
+  msg += `💜 *Total: R$ ${total.toFixed(2).replace('.', ',')}*\n\nPoderia me ajudar com o pedido? 😊`;
+  window.open('https://wa.me/5511999990000?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// Size selection
+function selSize(el) {
+  const siblings = el.parentElement.querySelectorAll('.size-pill');
+  siblings.forEach(s => s.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+// Wishlist toggle
+document.querySelectorAll('.product-wish').forEach(btn => {
+  btn.addEventListener('click', () => { btn.textContent = btn.textContent === '🤍' ? '💜' : '🤍'; });
+});
+
+// Filter
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card => {
+    if (cat === 'todos' || card.dataset.cat === cat) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// Reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+window.addEventListener('load', () => {
+  document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible'); });
+});
+</script>
+</body>
+</html>
